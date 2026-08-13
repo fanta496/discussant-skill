@@ -2,10 +2,10 @@ $ErrorActionPreference = "Stop"
 
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
 $skillDirectory = Join-Path $repositoryRoot "discussant"
-$validator = Join-Path $env:USERPROFILE ".codex\skills\.system\skill-creator\scripts\quick_validate.py"
+$validator = Join-Path $repositoryRoot "tools\quick_validate.py"
 
 if (-not (Test-Path -LiteralPath $validator)) {
-    throw "Codex skill validator not found: $validator"
+    throw "Repository validator not found: $validator"
 }
 
 $env:PYTHONUTF8 = "1"
@@ -30,6 +30,11 @@ foreach ($relativePath in $requiredFiles) {
     if (-not (Test-Path -LiteralPath $path)) {
         throw "Missing required repository file: $relativePath"
     }
+}
+
+$metadata = Get-Content -LiteralPath (Join-Path $skillDirectory "agents\openai.yaml") -Raw -Encoding utf8
+if ($metadata -notmatch "allow_implicit_invocation: false") {
+    throw "openai.yaml must require explicit invocation."
 }
 
 Write-Output "Repository validation passed."

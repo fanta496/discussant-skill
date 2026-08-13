@@ -66,10 +66,11 @@ discussant-skill/
 
 ```powershell
 $env:PYTHONUTF8 = "1"
-python "$env:USERPROFILE\.codex\skills\.system\skill-creator\scripts\quick_validate.py" .\discussant
+python -m pip install pyyaml
+.\tests\validate.ps1
 ```
 
-`examples/` 和 `tests/` 是行为参考，不是运行时依赖。
+这会使用仓库自带的校验器；安装到 Codex 后也可以额外运行其官方 `quick_validate.py`。`examples/` 和 `tests/` 是行为参考，不是运行时依赖。
 
 ## 贡献
 

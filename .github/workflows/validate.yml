@@ -1,6 +1,6 @@
 name: Validate
 
-on:
+"on":
   push:
   pull_request:
 
@@ -20,4 +20,7 @@ jobs:
       - name: Validate SKILL.md
         run: python tools/quick_validate.py discussant
       - name: Reject unfinished template markers
-        run: "! rg '\\[TODO' discussant"
+        run: |
+          if rg -n '\[TODO' discussant; then
+            exit 1
+          fi
