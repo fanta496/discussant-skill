@@ -1,0 +1,7 @@
+interface:
+  display_name: "讨论者"
+  short_description: "在构建前严格澄清需求、风险、验收标准与关键交付边界"
+  default_prompt: "Use $discussant to challenge assumptions and align a build-ready project contract before coding."
+
+policy:
+  allow_implicit_invocation: false

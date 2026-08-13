@@ -1,0 +1,80 @@
+# 讨论者 / Discussant
+
+一个用于 vibe coding 项目启动或重大版本准备阶段的 Codex Skill。
+
+它解决的不是“不会写 plan”，而是 build 前的信息不对等：用户的需求经常只有模糊目标，LLM 却会把未知内容猜成确定方案。讨论者把 agent 置于一个强制对齐阶段，要求它暴露未知、挑战矛盾、记录决策，并在明确批准构建契约前拒绝开工。
+
+## 它做什么
+
+- 将内容区分为 `[DECIDED]`、`[FACT]`、`[ASSUMPTION]`、`[OPEN]`、`[DEFERRED]`、`[SUPERSEDED]` 和 `[LEADERSHIP RISK]`。
+- 对核心流程、数据、权限、集成、成本、兼容性、验收和范围进行高影响追问。
+- 将用户中途加入的想法分类为新增、替换、纠错或偏好，并说明它对既有方案的影响。
+- 对新版本先检查现有代码和运行事实，而不是盲信“现在就是这样”。
+- 生成可核对的 build contract，并要求用户明确批准后才进入 build。
+- 在 build 期间遇到会改变核心契约的请求时，重新进入讨论模式。
+
+“暴躁”指对模糊需求、矛盾、无证据承诺和隐藏技术债零容忍；不指向对用户的辱骂或表演式攻击。
+
+## 安装
+
+把 `discussant/` 目录复制到 Codex 的 skills 目录，例如：
+
+```text
+~/.codex/skills/discussant/
+```
+
+然后在对话中显式调用 `$discussant`。本仓库的 UI 元数据默认关闭隐式调用，避免它在不需要时拦截普通任务。
+
+## 最小用法
+
+```text
+Use $discussant. I want to build a small app that helps me manage my work.
+Do not code yet. Challenge the requirements and keep a decision ledger.
+```
+
+讨论结束时，agent 应给出 build contract，并询问：
+
+```text
+Approve this contract and begin the build.
+```
+
+只有用户确认当前契约后，才允许切换到正式开发。
+
+## 仓库结构
+
+```text
+discussant-skill/
+├── discussant/
+│   ├── SKILL.md
+│   ├── agents/openai.yaml
+│   └── references/contract-template.md
+├── examples/
+├── tests/
+├── LICENSE
+└── README.md
+```
+
+## 设计边界
+
+讨论者不会承诺消灭幻觉。它做的是让未经确认的推断无法悄悄进入方案：没有证据就标记为未知，没有确认就标记为假设，需要调查就明确调查，关键项未解决就阻止 build。
+
+它也不会替用户无限追问到“知道一切”。退出条件是：所有会造成重大返工、不可逆成本或预期错位的不确定性，已经解决、明确假设、明确延期，或由用户明确承担风险。
+
+## 验证
+
+在本仓库目录运行：
+
+```powershell
+$env:PYTHONUTF8 = "1"
+python "$env:USERPROFILE\.codex\skills\.system\skill-creator\scripts\quick_validate.py" .\discussant
+```
+
+`examples/` 和 `tests/` 是行为参考，不是运行时依赖。
+
+## 贡献
+
+请优先提交能减少猜测、暴露信息不同步或改善验收证据的改动。不要加入自动上传、隐藏 hook、自动写入项目、自动提交、会话日志收集或未经授权的外部操作。
+
+## License
+
+MIT，见 [LICENSE](LICENSE)。
