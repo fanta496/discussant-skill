@@ -10,6 +10,9 @@ if (-not (Test-Path -LiteralPath $validator)) {
 
 $env:PYTHONUTF8 = "1"
 python $validator $skillDirectory
+if ($LASTEXITCODE -ne 0) {
+    throw "Skill validation failed with exit code $LASTEXITCODE."
+}
 
 $skillContent = Get-Content -LiteralPath (Join-Path $skillDirectory "SKILL.md") -Raw -Encoding utf8
 if ($skillContent -match "\[TODO") {
