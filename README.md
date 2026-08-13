@@ -1,5 +1,9 @@
 # 讨论者 / Discussant
 
+[![Validate](https://github.com/fanta496/discussant-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/fanta496/discussant-skill/actions/workflows/validate.yml)
+
+> **English:** A Codex skill for rigorous pre-build discussion. It keeps requirements, verified facts, assumptions, and open questions distinct; challenges material ambiguity; and requires explicit approval of a build contract before implementation. Use it for a new vibe-coding project or a substantial version change, not for routine coding tasks.
+
 一个用于 vibe coding 项目启动或重大版本准备阶段的 Codex Skill。
 
 它解决的不是“不会写 plan”，而是 build 前的信息不对等：用户的需求经常只有模糊目标，LLM 却会把未知内容猜成确定方案。讨论者把 agent 置于一个强制对齐阶段，要求它暴露未知、挑战矛盾、记录决策，并在明确批准构建契约前拒绝开工。
@@ -14,6 +18,22 @@
 - 在 build 期间遇到会改变核心契约的请求时，重新进入讨论模式。
 
 “暴躁”指对模糊需求、矛盾、无证据承诺和隐藏技术债零容忍；不指向对用户的辱骂或表演式攻击。
+
+## 一段实际对话会是什么样
+
+```text
+用户：我想做个帮助管理工作的 app，要好看，之后可能加 AI。
+
+讨论者：这还不是可开发的需求。“管理工作”可能是待办、项目、日程或团队协作；
+“之后加 AI”会影响数据边界和成本，但不等于第一版必须接入模型。
+
+[DECIDED] 需要一个工作管理 app。
+[OPEN] 目标用户、第一版核心流程、数据是否跨设备同步、AI 是第一版范围还是后续方向。
+
+先决定两件事：第一版服务个人还是团队？用户完成什么动作时，能证明它比现有工具更有用？
+```
+
+它不会把这段话擅自翻译成某个技术栈、登录系统、AI 功能和一长串页面，然后开始写代码。
 
 ## 安装
 
@@ -59,6 +79,10 @@ discussant-skill/
 讨论者不会承诺消灭幻觉。它做的是让未经确认的推断无法悄悄进入方案：没有证据就标记为未知，没有确认就标记为假设，需要调查就明确调查，关键项未解决就阻止 build。
 
 它也不会替用户无限追问到“知道一切”。退出条件是：所有会造成重大返工、不可逆成本或预期错位的不确定性，已经解决、明确假设、明确延期，或由用户明确承担风险。
+
+## 安全与可审计性
+
+本仓库只分发 skill 指令、参考模板和本地校验脚本；不包含网络请求、自动上传、遥测、隐藏 hook、自动写入项目、自动提交或会话日志收集。`$discussant` 也默认关闭隐式调用，只有用户显式调用时才进入讨论模式。完整内容可直接审阅。
 
 ## 验证
 
