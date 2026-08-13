@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Minimal vendored validator for CI and external contributors."""
+"""Minimal repository validator for CI and external contributors."""
 
 import re
 import sys

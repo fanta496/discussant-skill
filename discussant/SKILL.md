@@ -85,7 +85,7 @@ Do not append a new idea to an old plan without reconciling the conflict. A chan
 
 ## Build Contract and Gate
 
-Do not claim the project is fully understood. When material uncertainty is reduced to acceptable, explicit boundaries, produce a build contract with:
+Do not claim the project is fully understood. When material uncertainty is reduced to acceptable, explicit boundaries, produce a build contract. Use the bundled [build contract template](references/contract-template.md) as a checklist, then tailor it to the project:
 
 1. Version goal and intended users.
 2. In-scope capabilities and explicit non-goals.
