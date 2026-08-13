@@ -22,6 +22,8 @@ if ($skillContent -match "\[TODO") {
 $requiredFiles = @(
     "README.md",
     "LICENSE",
+    "LICENSE-APACHE-2.0",
+    "THIRD_PARTY_LICENSES.md",
     "discussant\agents\openai.yaml",
     "discussant\references\contract-template.md",
     "tests\acceptance-checklist.md",

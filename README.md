@@ -70,7 +70,7 @@ python -m pip install pyyaml
 .\tests\validate.ps1
 ```
 
-这会使用仓库内 `tools/quick_validate.py` 的校验规则。安装到 Codex 后，也可以额外运行所用 Codex 版本附带的 `skill-creator` `quick_validate.py`；它是额外检查，不随本仓库分发。`examples/` 和 `tests/` 是行为参考，不是运行时依赖。
+这会使用仓库内 `tools/quick_validate.py` 的校验规则。该脚本改编自 Codex `skill-creator` 的校验器，并按 Apache-2.0 保留来源和许可证，见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) 与 [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0)。安装到 Codex 后，也可以额外运行所用 Codex 版本附带的 `skill-creator` `quick_validate.py`。`examples/` 和 `tests/` 是行为参考，不是运行时依赖。
 
 ## 贡献
 
@@ -78,4 +78,4 @@ python -m pip install pyyaml
 
 ## License
 
-MIT，见 [LICENSE](LICENSE)。
+除 `tools/quick_validate.py` 外，本仓库内容采用 MIT，见 [LICENSE](LICENSE)。`tools/quick_validate.py` 采用 Apache-2.0，来源见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)，完整许可见 [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0)。
